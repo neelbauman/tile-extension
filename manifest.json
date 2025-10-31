@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "TILE",
+  "version": "4.0",
+  "description": "プロジェクトのURLをタイル表示し、現在の状態を保存します。iframe内のナビゲーションも検知して保存できます。",
+  
+  "permissions": [
+    "system.display", 
+    "windows",
+    "storage",
+    "declarativeNetRequest", 
+    "declarativeNetRequestFeedback",
+    "scripting" 
+  ],
+  "host_permissions": [
+    "<all_urls>" 
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "action": {
+    "default_title": "プロジェクト管理ページを開く"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true 
+    }
+  ],
+
+  "icons": {
+    "128": "statics/icon.png"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": [ "tile.html", "management.html" ],
+      "matches": [ "<all_urls>" ]
+    }
+  ]
+}

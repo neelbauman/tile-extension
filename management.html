@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4画面タイル表示 - 管理</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+            min-width: 500px; /* 最小幅を設定 */
+        }
+
+        /* 全体コンテナ - CSS Gridでレイアウトを整理 */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* 左サイドバーとメインコンテンツ */
+            grid-template-rows: auto 1fr; /* ヘッダーとコンテンツ */
+            gap: 20px;
+            max-width: 1000px;
+            margin: 20px auto;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            padding: 25px;
+        }
+
+        h1 {
+            grid-column: 1 / -1; /* グリッドの全幅を使用 */
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        /* プロジェクト選択・管理エリア */
+        .project-selection {
+            grid-column: 1 / 2;
+            padding-right: 20px;
+            border-right: 1px solid #eee;
+        }
+
+        .project-selection h2 {
+            font-size: 1.2em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #34495e;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        select, input[type="text"], button {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box; /* paddingを含めた幅にする */
+        }
+
+        select {
+            background-color: #f9f9f9;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: #4CAF50; /* 保存ボタンの色 */
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #45a049;
+        }
+
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        #launchButton {
+            background-color: #2196F3; /* 起動ボタンの色 */
+        }
+        #launchButton:hover:not(:disabled) {
+            background-color: #0b7dda;
+        }
+
+        #deleteButton {
+            background-color: #f44336; /* 削除ボタンの色 */
+        }
+        #deleteButton:hover:not(:disabled) {
+            background-color: #da190b;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px; /* ボタン間のスペース */
+            margin-top: 15px;
+        }
+        .button-group button {
+            flex: 1; /* ボタンが等しい幅になるように */
+            margin-top: 0; /* 上のmarginをリセット */
+        }
+
+        /* URL編集エリア */
+        .url-editor {
+            grid-column: 2 / 3;
+        }
+        .url-editor h2 {
+            font-size: 1.2em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #34495e;
+        }
+        .url-inputs-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 各URLが1列に */
+            gap: 15px; /* URL入力欄間のスペース */
+        }
+        .url-inputs-grid label {
+            margin-bottom: 0; /* ラベルの余白を調整 */
+        }
+        .url-inputs-grid input {
+            width: 100%;
+        }
+
+        /* URLを空にした際の背景色 */
+        input[type="text"]:not(:placeholder-shown):invalid {
+            /* URLバリデーションが機能する場合 */
+            background-color: #ffebeb; /* 薄い赤 */
+            border-color: #ff8080;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>4画面タイル表示 - プロジェクト管理</h1>
+
+        <div class="project-selection">
+            <h2>プロジェクトを選択/削除</h2>
+            <div class="input-group">
+                <label for="projectSelect">プロジェクト名:</label>
+                <select id="projectSelect"></select>
+            </div>
+            <div class="button-group">
+                <button id="launchButton">起動</button>
+                <button id="deleteButton">削除</button>
+            </div>
+        </div>
+
+        <div class="url-editor">
+            <h2>新規作成 / 編集</h2>
+            <div class="input-group">
+                <label for="newProjectName">プロジェクト名:</label>
+                <input type="text" id="newProjectName" placeholder="新しいプロジェクト名を入力">
+            </div>
+            <div class="url-inputs-grid">
+                <div class="input-group">
+                    <label for="url1">URL 1:</label>
+                    <input type="text" id="url1" placeholder="URLを入力" required>
+                </div>
+                <div class="input-group">
+                    <label for="url2">URL 2:</label>
+                    <input type="text" id="url2" placeholder="URLを入力" required>
+                </div>
+                <div class="input-group">
+                    <label for="url3">URL 3:</label>
+                    <input type="text" id="url3" placeholder="URLを入力" required>
+                </div>
+                <div class="input-group">
+                    <label for="url4">URL 4:</label>
+                    <input type="text" id="url4" placeholder="URLを入力" required>
+                </div>
+            </div>
+            <button id="saveButton">保存</button>
+        </div>
+    </div>
+    
+    <script src="management.js"></script>
+</body>
+</html>
